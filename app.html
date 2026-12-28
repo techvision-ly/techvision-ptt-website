@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>TECHVISION PTT v1.5.8 Clean</title>
+<title>TECHVISION PTT v1.5.9 Clean</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -374,7 +374,7 @@ footer b{color:var(--muted);letter-spacing:.14em}
   padding:12px 20px;border-radius:12px;font-weight:600;font-size:14px;z-index:60;transition:transform .25s;max-width:92vw;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.55)}
 .toast.show{transform:translate(-50%,0)}
 
-/* ---- v1.5.8 features ---- */
+/* ---- v1.5.9 features ---- */
 .feat-note{font-size:12.5px;color:var(--muted);line-height:1.5;margin:8px 0 0}
 .check-list{display:flex;flex-direction:column;gap:6px}
 .check-row{display:flex;align-items:center;gap:10px;background:var(--panel3);border:1px solid var(--line);
@@ -442,7 +442,7 @@ footer b{color:var(--muted);letter-spacing:.14em}
 .range-row output{font-family:"IBM Plex Mono",monospace;color:var(--text);min-width:74px;text-align:right}
 @media (max-width:760px){.feat-banner{margin:12px 12px 0}.video-grid{grid-template-columns:1fr}}
 
-/* ---- v1.5.8 user licenses ---- */
+/* ---- v1.5.9 user licenses ---- */
 .license-banner{display:none;margin:14px 18px 0;padding:12px 16px;border-radius:var(--radius);
   align-items:center;gap:12px;flex-wrap:wrap;border:1.5px solid var(--green);
   background:linear-gradient(90deg,rgba(46,230,107,.16),rgba(46,230,107,.04));font-size:14px;line-height:1.45}
@@ -506,7 +506,7 @@ footer b{color:var(--muted);letter-spacing:.14em}
   *{transition:none!important}
 }
 
-/* v1.5.8 LESS TOOLS: Groups, Users, TALK, Messages, SOS, Settings/logout only */
+/* v1.5.9 LESS TOOLS: Groups, Users, TALK, Messages, SOS, Settings/logout only */
 [aria-label="Dynamic temporary group"],[aria-label="Monitor many groups"],
 .vox-panel,.video-panel,.prio-bar,.allcall-btn,#simulateBtn,#demoBtn,.login-divider,
 .zone-row,.zone-hint,.tabs,#tab-history,#tab-location,#tab-dispatch,#tab-admin,
@@ -523,7 +523,7 @@ footer b{color:var(--muted);letter-spacing:.14em}
 .settings-box .vol input{flex:1}
 #settingsLogoutBtn{width:100%;margin-top:10px;min-height:46px;font-weight:700}
 
-/* v1.5.8 COMPACT MOBILE: no half-empty phone screen.
+/* v1.5.9 COMPACT MOBILE: no half-empty phone screen.
    Header 1 small row, TALK center, Groups + Users visible on first screen. */
 @media (max-width:760px){
   .topbar{flex-wrap:nowrap;gap:7px;padding:6px 9px}
@@ -616,7 +616,7 @@ footer b{color:var(--muted);letter-spacing:.14em}
       <small>PUSH-TO-TALK RADIO</small>
     </div>
   </div>
-  <span class="badge" id="modeBadge">v1.5.8 · CLEAN</span>
+  <span class="badge" id="modeBadge">v1.5.9 · CLEAN</span>
   <div class="top-right">
     <span class="conn"><span class="dot" id="connDot"></span><span id="connText">Checking Supabase…</span></span>
     <span class="clock" id="clock" role="timer" aria-label="Device time and date"><b id="clockTime">--:--</b><small id="clockDate">---</small><small id="clockZone">---</small></span>
@@ -708,7 +708,7 @@ footer b{color:var(--muted);letter-spacing:.14em}
       <p class="login-hint" id="authIdHint"><b>Account ID:</b> letters, numbers, . _ - only (3–32 characters). No email needed.</p>
       <p class="login-hint" id="authPasswordHint"><b>Password:</b> 4 characters is enough, like Real-PTT. If your password is 6 characters, type all 6.</p>
       <p class="login-note">Voice needs microphone permission.<br>Your password goes only to Supabase — never saved on this page.</p>
-      <p class="login-version">TECHVISION PTT v1.5.8</p>
+      <p class="login-version">TECHVISION PTT v1.5.9</p>
     </div>
   </div>
 </div>
@@ -1090,7 +1090,7 @@ create policy "licenses update" on public.licenses
 </main>
 
 
-<footer><b>TECHVISION</b> · We Build Platforms · PTT v1.5.8 Clean · Real users only</footer>
+<footer><b>TECHVISION</b> · We Build Platforms · PTT v1.5.9 Clean · Real users only</footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -1852,7 +1852,7 @@ function setDbStatus(text,state){
   $("connText").textContent=sb.user?"Supabase connected":state==="ok"?"Supabase online":state==="busy"?"Checking Supabase…":"Supabase offline";
   $("connDot").className="dot"+(state==="ok"?"":state==="busy"?" busy":" off");
 }
-/* v1.5.8 login-stuck fix: every auth/database fetch times out after
+/* v1.5.9 login-stuck fix: every auth/database fetch times out after
    12 seconds (AbortController) instead of hanging on "Logging in…"
    forever on a weak connection. Timeout = clear error + retry. */
 function fetchWithTimeout(url,opts,ms){
@@ -1894,7 +1894,7 @@ $("moreDetailsBtn").addEventListener("click",function(){
 });
 $("demoBtn").addEventListener("click",function(){
   $("loginOverlay").classList.add("hidden");
-  $("modeBadge").textContent="DEMO · v1.5.8";
+  $("modeBadge").textContent="DEMO · v1.5.9";
   $("logoutLabel").textContent="Exit demo";
   $("logoutBtn").setAttribute("aria-label","Exit demo and return to login");
   toast("Demo — no fake users. Log in for real voice.");
@@ -1926,7 +1926,7 @@ function emailToAccountId(email){return String(email||"").split("@")[0]}
 /* Real-PTT style short password: the user types 4+ characters. Supabase
    requires 6+, so a fixed app suffix is appended on signup and tried
    first on login — the user never types or sees it.
-   v1.5.8: some accounts were created directly in Supabase (Add user)
+   v1.5.9: some accounts were created directly in Supabase (Add user)
    with the raw password as typed, e.g. a 6-character password with no
    suffix. If the padded login is rejected as wrong credentials, login
    retries once with the raw password exactly as typed, so those users
@@ -2028,7 +2028,7 @@ function afterLogin(accountId){
   $("meName").textContent=display;
   $("meRole").textContent="Account ID: "+display;
   $("meAvatar").textContent=initials(display);
-  $("modeBadge").textContent="LOGGED IN · v1.5.8";
+  $("modeBadge").textContent="LOGGED IN · v1.5.9";
   $("logoutLabel").textContent="Log out";
   $("logoutBtn").setAttribute("aria-label","Log out and return to login");
   $("loginOverlay").classList.add("hidden");
@@ -2327,7 +2327,7 @@ $("logoutBtn").addEventListener("click",function(){
     chat.innerHTML="";
                 $("sosBanner").classList.remove("show");
     $("meName").textContent="You";$("meRole").textContent="Log in to talk";$("meAvatar").textContent="YO";
-    $("modeBadge").textContent="v1.5.8 · CLEAN";
+    $("modeBadge").textContent="v1.5.9 · CLEAN";
     $("dbMsgStatus").innerHTML="";
     $("logoutLabel").textContent="Exit demo";
     $("logoutBtn").setAttribute("aria-label","Exit demo and return to login");
@@ -2383,7 +2383,7 @@ function voiceMyName(){
 }
 function escHtml(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function voiceSetStatus(text,kind){
-  /* v1.5.8: only two states shown — Online / Connecting… */
+  /* v1.5.9: only two states shown — Online / Connecting… */
   var open=voice.ws&&voice.ws.readyState===1;
   var online=open||kind==="ok";
   $("voiceStatus").textContent=online?"Online":"Connecting…";
@@ -2524,7 +2524,7 @@ function voiceDisconnect(silent){
   voiceSetStatus("Connecting…","busy");
   if(!silent)toast("Voice disconnected.");
 }
-/* v1.5.8: no Connect button — voice + mic auto-connect after login (tvAutoConnectVoice) */
+/* v1.5.9: no Connect button — voice + mic auto-connect after login (tvAutoConnectVoice) */
 
 function blobToBase64(blob){
   return new Promise(function(resolve,reject){
@@ -2744,7 +2744,7 @@ checkSupabase();
 </script>
 <script>
 "use strict";
-/* ============ v1.5.8 CLEAN ============ */
+/* ============ v1.5.9 CLEAN ============ */
 var F={priority:3,talkerPriority:null,talkerName:null,incomingTimer:null,
   monitor:{},monitorBufs:{},dynamic:null,pendingInvite:null,
   stunned:false,killed:false,stunnedUsers:{},killedUsers:{},armedBtn:null,
@@ -3599,12 +3599,12 @@ $("logoutBtn").addEventListener("click",function(){
   setTimeout(function(){renderGroups();renderContacts($("contactSearch").value)},50);
 });
 
-/* init v1.5.8 */
+/* init v1.5.9 */
 renderGroups();renderContacts("");renderDispatch();geoUpdate(false);prioChipUpdate();
 document.querySelectorAll("#histList .hist-item").forEach(function(item){if(!item.querySelector(".dl-link")){var sp=document.createElement("span");sp.className="dl-link";sp.style.color="var(--faint)";sp.textContent="demo audio";item.appendChild(sp)}});
 patrolLogAdd("🛂 Patrol ready — "+voiceMyName(),nowTime()+" · Inside geofence · demo position");
 
-/* ============ v1.5.8 USER LICENSES (like Real-PTT yearly license) ============
+/* ============ v1.5.9 USER LICENSES (like Real-PTT yearly license) ============
    After ID login, look up public.licenses by account_id (lowercase ID).
    Fields: account_id, company, license_key, expires_at, max_users, active.
    No license / expired / inactive -> TALK + voice blocked, clear screen.
@@ -3684,6 +3684,12 @@ function checkMyLicense(accountId){
         return licBlock("inactive","This license was deactivated by TECHVISION. Company: "+(row.company||"—")+".");
       if(new Date(row.expires_at).getTime()<=Date.now())
         return licBlock("expired","This license expired on "+licFmtDate(row.expires_at)+". Company: "+(row.company||"—")+".");
+      var myDev=localStorage.getItem("tv-device-id");
+      if(!myDev){myDev="dev-"+Date.now()+"-"+Math.floor(Math.random()*999999);localStorage.setItem("tv-device-id",myDev)}
+      if(row.device_id&&row.device_id!==myDev&&row.device_seen&&(Date.now()-new Date(row.device_seen).getTime()<120000))
+        return licBlock("device","You are logged in on another device.");
+      window.tvDeviceId=myDev;window.tvDeviceAccount=id;
+      sbFetch("/rest/v1/licenses?account_id=eq."+encodeURIComponent(id),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({device_id:myDev,device_seen:new Date().toISOString()})}).catch(function(){});
       licUnblock(row);renderAdminUsers();tvAutoConnectVoice();
       toast("🎫 Licensed to "+(row.company||id)+" — "+licDaysLeft(row.expires_at)+" days left.");
       chirp();
@@ -3850,7 +3856,7 @@ function renderLicenses(){
   });
 }
 
-/* ---- v1.5.8 Admin Users: all licensed users, real online/offline ---- */
+/* ---- v1.5.9 Admin Users: all licensed users, real online/offline ---- */
 var tvAutoVoiceDone=false;
 function tvIsAdminUser(){return !!(LIC.isAdmin||String(sb.accountId||"").toLowerCase()==="1001")}
 function renderAdminUsers(){
@@ -4252,7 +4258,7 @@ renderLicenses();
 </script>
 
 <style>
-/* v1.5.8 admin/roles */
+/* v1.5.9 admin/roles */
 .tv-admin-controls{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px 52px}
 .tv-admin-controls button,.tv-admin-controls select{min-height:36px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:var(--text);padding:6px 10px;font-size:13px}
 .tv-admin-controls button.danger{color:#ff8a8a}
@@ -4262,7 +4268,7 @@ renderLicenses();
 @media(max-width:760px){.tv-admin-controls{margin-left:0}.tv-admin-controls button,.tv-admin-controls select{flex:1}}
 </style>
 <script>
-/* ===== TECHVISION PTT v1.5.8: Admin 1001 only, roles/priority, SOS to others, no recording ===== */
+/* ===== TECHVISION PTT v1.5.9: Admin 1001 only, roles/priority, SOS to others, no recording ===== */
 (function(){
 "use strict";
 var ROLES={Normal:3,Employee:5,Manager:7,Admin:10};
@@ -4556,5 +4562,6 @@ document.addEventListener("click",async function(e){
 })();
 </script>
 <style>@media(max-width:900px){#mgmtBox{display:none!important}}</style>
+<script>setInterval(function(){if(window.tvDeviceAccount&&window.tvDeviceId&&navigator.onLine)sbFetch("/rest/v1/licenses?account_id=eq."+encodeURIComponent(window.tvDeviceAccount),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({device_id:window.tvDeviceId,device_seen:new Date().toISOString()})}).catch(function(){})},30000);</script>
 </body>
 </html>
