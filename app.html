@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>TECHVISION PTT v1.7.3 Clean</title>
+<title>TECHVISION PTT v1.8.1 Clean</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -374,7 +374,7 @@ footer b{color:var(--muted);letter-spacing:.14em}
   padding:12px 20px;border-radius:12px;font-weight:600;font-size:14px;z-index:60;transition:transform .25s;max-width:92vw;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.55)}
 .toast.show{transform:translate(-50%,0)}
 
-/* ---- v1.7.3 features ---- */
+/* ---- v1.8.1 features ---- */
 .feat-note{font-size:12.5px;color:var(--muted);line-height:1.5;margin:8px 0 0}
 .check-list{display:flex;flex-direction:column;gap:6px}
 .check-row{display:flex;align-items:center;gap:10px;background:var(--panel3);border:1px solid var(--line);
@@ -442,7 +442,7 @@ footer b{color:var(--muted);letter-spacing:.14em}
 .range-row output{font-family:"IBM Plex Mono",monospace;color:var(--text);min-width:74px;text-align:right}
 @media (max-width:760px){.feat-banner{margin:12px 12px 0}.video-grid{grid-template-columns:1fr}}
 
-/* ---- v1.7.3 user licenses ---- */
+/* ---- v1.8.1 user licenses ---- */
 .license-banner{display:none;margin:14px 18px 0;padding:12px 16px;border-radius:var(--radius);
   align-items:center;gap:12px;flex-wrap:wrap;border:1.5px solid var(--green);
   background:linear-gradient(90deg,rgba(46,230,107,.16),rgba(46,230,107,.04));font-size:14px;line-height:1.45}
@@ -506,7 +506,7 @@ footer b{color:var(--muted);letter-spacing:.14em}
   *{transition:none!important}
 }
 
-/* v1.7.3 LESS TOOLS: Groups, Users, TALK, Messages, SOS, Settings/logout only */
+/* v1.8.1 LESS TOOLS: Groups, Users, TALK, Messages, SOS, Settings/logout only */
 [aria-label="Dynamic temporary group"],[aria-label="Monitor many groups"],
 .vox-panel,.video-panel,.prio-bar,.allcall-btn,#simulateBtn,#demoBtn,.login-divider,
 .zone-row,.zone-hint,.tabs,#tab-history,#tab-location,#tab-dispatch,#tab-admin,
@@ -523,7 +523,7 @@ footer b{color:var(--muted);letter-spacing:.14em}
 .settings-box .vol input{flex:1}
 #settingsLogoutBtn{width:100%;margin-top:10px;min-height:46px;font-weight:700}
 
-/* v1.7.3 COMPACT MOBILE: no half-empty phone screen.
+/* v1.8.1 COMPACT MOBILE: no half-empty phone screen.
    Header 1 small row, TALK center, Groups + Users visible on first screen. */
 @media (max-width:760px){
   .topbar{flex-wrap:nowrap;gap:7px;padding:6px 9px}
@@ -616,7 +616,7 @@ footer b{color:var(--muted);letter-spacing:.14em}
       <small>PUSH-TO-TALK RADIO</small>
     </div>
   </div>
-  <span class="badge" id="modeBadge">v1.7.3 · CLEAN</span>
+  <span class="badge" id="modeBadge">v1.8.1 · CLEAN</span>
   <div class="top-right">
     <span class="conn"><span class="dot" id="connDot"></span><span id="connText">Checking Supabase…</span></span>
     <span class="clock" id="clock" role="timer" aria-label="Device time and date"><b id="clockTime">--:--</b><small id="clockDate">---</small><small id="clockZone">---</small></span>
@@ -708,7 +708,7 @@ footer b{color:var(--muted);letter-spacing:.14em}
       <p class="login-hint" id="authIdHint"><b>Account ID:</b> letters, numbers, . _ - only (3–32 characters). No email needed.</p>
       <p class="login-hint" id="authPasswordHint"><b>Password:</b> 4 characters is enough, like Real-PTT. If your password is 6 characters, type all 6.</p>
       <p class="login-note">Voice needs microphone permission.<br>Your password goes only to Supabase — never saved on this page.</p>
-      <p class="login-version">TECHVISION PTT v1.7.3</p>
+      <p class="login-version">TECHVISION PTT v1.8.1</p>
     </div>
   </div>
 </div>
@@ -1092,7 +1092,7 @@ create policy "licenses update" on public.licenses
 </main>
 
 
-<footer><b>TECHVISION</b> · We Build Platforms · PTT v1.7.3 Clean · Real users only</footer>
+<footer><b>TECHVISION</b> · We Build Platforms · PTT v1.8.1 Clean · Real users only</footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -1854,7 +1854,7 @@ function setDbStatus(text,state){
   $("connText").textContent=sb.user?"Supabase connected":state==="ok"?"Supabase online":state==="busy"?"Checking Supabase…":"Supabase offline";
   $("connDot").className="dot"+(state==="ok"?"":state==="busy"?" busy":" off");
 }
-/* v1.7.3 login-stuck fix: every auth/database fetch times out after
+/* v1.8.1 login-stuck fix: every auth/database fetch times out after
    12 seconds (AbortController) instead of hanging on "Logging in…"
    forever on a weak connection. Timeout = clear error + retry. */
 function fetchWithTimeout(url,opts,ms){
@@ -1896,7 +1896,7 @@ $("moreDetailsBtn").addEventListener("click",function(){
 });
 $("demoBtn").addEventListener("click",function(){
   $("loginOverlay").classList.add("hidden");
-  $("modeBadge").textContent="DEMO · v1.7.3";
+  $("modeBadge").textContent="DEMO · v1.8.1";
   $("logoutLabel").textContent="Exit demo";
   $("logoutBtn").setAttribute("aria-label","Exit demo and return to login");
   toast("Demo — no fake users. Log in for real voice.");
@@ -1928,7 +1928,7 @@ function emailToAccountId(email){return String(email||"").split("@")[0]}
 /* Real-PTT style short password: the user types 4+ characters. Supabase
    requires 6+, so a fixed app suffix is appended on signup and tried
    first on login — the user never types or sees it.
-   v1.7.3: some accounts were created directly in Supabase (Add user)
+   v1.8.1: some accounts were created directly in Supabase (Add user)
    with the raw password as typed, e.g. a 6-character password with no
    suffix. If the padded login is rejected as wrong credentials, login
    retries once with the raw password exactly as typed, so those users
@@ -2030,7 +2030,7 @@ function afterLogin(accountId){
   $("meName").textContent=display;
   $("meRole").textContent="Account ID: "+display;
   $("meAvatar").textContent=initials(display);
-  $("modeBadge").textContent="LOGGED IN · v1.7.3";
+  $("modeBadge").textContent="LOGGED IN · v1.8.1";
   $("logoutLabel").textContent="Log out";
   $("logoutBtn").setAttribute("aria-label","Log out and return to login");
   $("loginOverlay").classList.add("hidden");
@@ -2329,7 +2329,7 @@ $("logoutBtn").addEventListener("click",function(){
     chat.innerHTML="";
                 $("sosBanner").classList.remove("show");
     $("meName").textContent="You";$("meRole").textContent="Log in to talk";$("meAvatar").textContent="YO";
-    $("modeBadge").textContent="v1.7.3 · CLEAN";
+    $("modeBadge").textContent="v1.8.1 · CLEAN";
     $("dbMsgStatus").innerHTML="";
     $("logoutLabel").textContent="Exit demo";
     $("logoutBtn").setAttribute("aria-label","Exit demo and return to login");
@@ -2385,7 +2385,7 @@ function voiceMyName(){
 }
 function escHtml(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function voiceSetStatus(text,kind){
-  /* v1.7.3: only two states shown — Online / Connecting… */
+  /* v1.8.1: only two states shown — Online / Connecting… */
   var open=voice.ws&&voice.ws.readyState===1;
   var online=open||kind==="ok";
   $("voiceStatus").textContent=online?"Online":"Connecting…";
@@ -2526,7 +2526,7 @@ function voiceDisconnect(silent){
   voiceSetStatus("Connecting…","busy");
   if(!silent)toast("Voice disconnected.");
 }
-/* v1.7.3: no Connect button — voice + mic auto-connect after login (tvAutoConnectVoice) */
+/* v1.8.1: no Connect button — voice + mic auto-connect after login (tvAutoConnectVoice) */
 
 function blobToBase64(blob){
   return new Promise(function(resolve,reject){
@@ -2746,7 +2746,7 @@ checkSupabase();
 </script>
 <script>
 "use strict";
-/* ============ v1.7.3 CLEAN ============ */
+/* ============ v1.8.1 CLEAN ============ */
 var F={priority:3,talkerPriority:null,talkerName:null,incomingTimer:null,
   monitor:{},monitorBufs:{},dynamic:null,pendingInvite:null,
   stunned:false,killed:false,stunnedUsers:{},killedUsers:{},armedBtn:null,
@@ -3601,12 +3601,12 @@ $("logoutBtn").addEventListener("click",function(){
   setTimeout(function(){renderGroups();renderContacts($("contactSearch").value)},50);
 });
 
-/* init v1.7.3 */
+/* init v1.8.1 */
 renderGroups();renderContacts("");renderDispatch();geoUpdate(false);prioChipUpdate();
 document.querySelectorAll("#histList .hist-item").forEach(function(item){if(!item.querySelector(".dl-link")){var sp=document.createElement("span");sp.className="dl-link";sp.style.color="var(--faint)";sp.textContent="demo audio";item.appendChild(sp)}});
 patrolLogAdd("🛂 Patrol ready — "+voiceMyName(),nowTime()+" · Inside geofence · demo position");
 
-/* ============ v1.7.3 USER LICENSES (like Real-PTT yearly license) ============
+/* ============ v1.8.1 USER LICENSES (like Real-PTT yearly license) ============
    After ID login, look up public.licenses by account_id (lowercase ID).
    Fields: account_id, company, license_key, expires_at, max_users, active.
    No license / expired / inactive -> TALK + voice blocked, clear screen.
@@ -3858,7 +3858,7 @@ function renderLicenses(){
   });
 }
 
-/* ---- v1.7.3 Admin Users: all licensed users, real online/offline ---- */
+/* ---- v1.8.1 Admin Users: all licensed users, real online/offline ---- */
 var tvAutoVoiceDone=false;
 function tvIsAdminUser(){return !!(LIC.isAdmin||String(sb.accountId||"").toLowerCase()==="1001")}
 function renderAdminUsers(){
@@ -4260,7 +4260,7 @@ renderLicenses();
 </script>
 
 <style>
-/* v1.7.3 admin/roles */
+/* v1.8.1 admin/roles */
 .tv-admin-controls{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px 52px}
 .tv-admin-controls button,.tv-admin-controls select{min-height:36px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:var(--text);padding:6px 10px;font-size:13px}
 .tv-admin-controls button.danger{color:#ff8a8a}
@@ -4270,7 +4270,7 @@ renderLicenses();
 @media(max-width:760px){.tv-admin-controls{margin-left:0}.tv-admin-controls button,.tv-admin-controls select{flex:1}}
 </style>
 <script>
-/* ===== TECHVISION PTT v1.7.3: Admin 1001 only, roles/priority, SOS to others, no recording ===== */
+/* ===== TECHVISION PTT v1.8.1: Admin 1001 only, roles/priority, SOS to others, no recording ===== */
 (function(){
 "use strict";
 var ROLES={Normal:3,Employee:5,Manager:7,Admin:10};
@@ -4604,21 +4604,81 @@ document.addEventListener("pointerdown",function(){try{if(typeof audio==="functi
 <script>
 navigator.geolocation&&navigator.geolocation.watchPosition(function(pos){localStorage.setItem("tv-gps",JSON.stringify({lat:pos.coords.latitude,lon:pos.coords.longitude,t:Date.now()}))},function(){},{enableHighAccuracy:true});
 </script>
-<div id="sosBox" style="position:fixed;right:12px;bottom:12px;z-index:9999;background:#0b1220;color:#fff;border:1px solid #1e90ff;border-radius:12px;padding:10px;display:none;max-width:260px"></div>
+<div id="sosBox" style="position:fixed;right:12px;bottom:12px;z-index:9999;background:#0b1220;color:#fff;border:1px solid #ff3b30;border-radius:12px;padding:10px;display:none;max-width:280px"></div>
+<div id="outboxBadge" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#7a0d0d;color:#fff;border-radius:10px;padding:8px 10px;display:none;font-weight:700"></div>
 <script>
+(function(){
+function db(){return new Promise(function(res,rej){var r=indexedDB.open("tv-outbox-db",1);r.onupgradeneeded=function(){r.result.createObjectStore("items",{keyPath:"id"})};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+async function all(){var d=await db();return new Promise(function(res,rej){var q=d.transaction("items").objectStore("items").getAll();q.onsuccess=function(){res(q.result||[])};q.onerror=function(){rej(q.error)}})}
+async function put(it){var d=await db();return new Promise(function(res,rej){var q=d.transaction("items","readwrite").objectStore("items").put(it);q.onsuccess=function(){res()};q.onerror=function(){rej(q.error)}})}
+async function del(id){var d=await db();return new Promise(function(res,rej){var q=d.transaction("items","readwrite").objectStore("items").delete(id);q.onsuccess=function(){res()};q.onerror=function(){rej(q.error)}})}
+async function badge(){var q=await all(),b=document.getElementById("outboxBadge");if(q.length){b.style.display="block";b.textContent="NOT SENT: "+q.length+" (saved, auto-send)"}else b.style.display="none"}
+function uuid(){return crypto.randomUUID?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){var r=Math.random()*16|0,v=c=="x"?r:(r&3|8);return v.toString(16)})}
+var flushing=false;
+async function flush(){
+ if(flushing||!navigator.onLine||!window.tvDeviceAccount||!(window.sb&&sb.token))return;
+ flushing=true;
+ try{
+  var q=(await all()).sort(function(a,b){return String(a.device_time).localeCompare(String(b.device_time))});
+  for(var i=0;i<q.length;i++){var it=q[i]; if(it.recording)continue;
+   try{
+    if(it.audioBlob&&!it.audio_path){
+     var ext=(it.audioBlob.type||"").indexOf("mp4")>=0?"m4a":"webm";
+     it.audio_path=it.account_id+"/"+it.id+"."+ext;
+     var up=await fetch(SUPABASE_URL+"/storage/v1/object/sos-audio/"+it.audio_path,{method:"POST",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+sb.token,"Content-Type":it.audioBlob.type||"audio/webm","x-upsert":"true"},body:it.audioBlob});
+     if(!up.ok)throw new Error("upload "+up.status);
+     await put(it);
+    }
+    await sbFetch("/rest/v1/sos_events?on_conflict=id",{method:"POST",headers:{Prefer:"return=minimal,resolution=ignore-duplicates"},body:JSON.stringify({id:it.id,account_id:it.account_id,lat:it.lat,lon:it.lon,audio_path:it.audio_path||null,gps_time:it.gps_time||null,device_time:it.device_time})});
+    await del(it.id);
+   }catch(e){it.attempts=(it.attempts||0)+1;await put(it)}
+  }
+ }finally{flushing=false;badge()}
+}
+window.addEventListener("online",flush); setInterval(flush,10000); badge(); flush();
+document.addEventListener("click",function(e){
+ var btn=e.target.closest?e.target.closest("button"):null;
+ if(!btn||btn.textContent.trim()!=="SOS")return;
+ var g=null; try{g=JSON.parse(localStorage.getItem("tv-gps")||"null")}catch(err){}
+ var it={id:uuid(),type:"sos",account_id:window.tvDeviceAccount||"",lat:g?g.lat:0,lon:g?g.lon:0,gps_time:g&&g.t?new Date(g.t).toISOString():null,device_time:new Date().toISOString(),recording:true,attempts:0,status:"pending"};
+ put(it).then(badge);
+ if(navigator.geolocation)navigator.geolocation.getCurrentPosition(async function(pos){
+   var q=await all(),x=q.find(function(z){return z.id===it.id});
+   if(x){x.lat=pos.coords.latitude;x.lon=pos.coords.longitude;x.gps_time=new Date(pos.timestamp).toISOString();await put(x)}
+   localStorage.setItem("tv-gps",JSON.stringify({lat:pos.coords.latitude,lon:pos.coords.longitude,t:pos.timestamp}));
+ },function(){},{enableHighAccuracy:true,timeout:8000});
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+  var mime=MediaRecorder.isTypeSupported("audio/mp4")?"audio/mp4":"audio/webm";
+  var rec=new MediaRecorder(stream,{mimeType:mime}),chunks=[];
+  rec.ondataavailable=function(ev){chunks.push(ev.data)};
+  rec.onstop=async function(){
+   stream.getTracks().forEach(function(t){t.stop()});
+   var q=await all(),x=q.find(function(z){return z.id===it.id});
+   if(x){x.audioBlob=new Blob(chunks,{type:mime});x.recording=false;await put(x)}
+   badge(); flush();
+  };
+  rec.start(); setTimeout(function(){try{rec.stop()}catch(e){}},30000);
+ }).catch(async function(){var q=await all(),x=q.find(function(z){return z.id===it.id});if(x){x.recording=false;await put(x)}flush()});
+});
+var lastSosId="";
 setInterval(async function(){
  try{
   var id=(window.tvDeviceAccount||"");
   if(id!=="1001"&&id!=="admin")return;
-  var r=await sbFetch("/rest/v1/sos_events?select=*&order=created_at.desc&limit=1");
-  var d=await r.json(); if(d&&d[0]){var b=document.getElementById("sosBox");b.style.display="block";b.innerHTML="SOS "+d[0].account_id+"<br>"+d[0].lat+", "+d[0].lon+'<br><a style="color:#4db2ff" target="_blank" href="https://maps.google.com/?q='+d[0].lat+','+d[0].lon+'">Open map</a>'}
+  var d=await sbFetch("/rest/v1/sos_events?select=*&order=created_at.desc&limit=1");
+  if(d&&d[0]&&d[0].id!==lastSosId){lastSosId=d[0].id;var b=document.getElementById("sosBox");b.style.display="block";
+   var audioHtml="<br>No audio yet";
+   if(d[0].audio_path){
+    try{var sig=await sbFetch("/storage/v1/object/sign/sos-audio/"+d[0].audio_path,{method:"POST",body:JSON.stringify({expiresIn:3600})});
+    if(sig&&sig.signedURL)audioHtml='<br><audio controls style="width:100%" src="'+SUPABASE_URL+"/storage/v1"+sig.signedURL+'"></audio>';}catch(e){}
+   }
+   b.innerHTML="SOS "+d[0].account_id+"<br>"+d[0].lat+", "+d[0].lon+
+   (d[0].gps_time?"<br>GPS: "+new Date(d[0].gps_time).toLocaleString():"")+
+   "<br>Received: "+new Date(d[0].created_at).toLocaleString()+
+   '<br><a style="color:#4db2ff" target="_blank" href="https://maps.google.com/?q='+d[0].lat+','+d[0].lon+'">Open map</a>'+audioHtml;}
  }catch(e){}
 },10000);
-document.addEventListener("click",function(e){
- if(!/SOS/i.test(e.target.textContent||""))return;
- var g=JSON.parse(localStorage.getItem("tv-gps")||"null"); if(!g&&navigator.geolocation)navigator.geolocation.getCurrentPosition(function(pos){localStorage.setItem("tv-gps",JSON.stringify({lat:pos.coords.latitude,lon:pos.coords.longitude}))});
- if(g&&window.tvDeviceAccount)sbFetch("/rest/v1/sos_events",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({account_id:window.tvDeviceAccount,lat:g.lat,lon:g.lon})}).catch(function(){});
-});
+})();
 </script>
 </body>
 </html>
